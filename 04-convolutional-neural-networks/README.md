@@ -21,3 +21,5 @@
 5. Build the project (note 5)
 
 Prerequisites: [Courses 1–3](../README.md#learning-path), especially loss functions, gradient descent, and regularization.
+
+Previous course: [Regularization](../03-regularization/README.md) · Next course: [Generative Adversarial Networks](../05-generative-adversarial-networks/README.md)

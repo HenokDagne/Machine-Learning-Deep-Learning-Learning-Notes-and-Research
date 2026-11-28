@@ -39,6 +39,11 @@ deep-learning-research-notes/
     ├── 03-features-and-classification.md
     ├── 04-training-and-architectures.md
     └── 05-implementation.md
+└── 05-generative-adversarial-networks/
+    ├── README.md
+    ├── 01-gan-fundamentals.md
+    ├── 02-math-and-training.md
+    └── 03-variants-and-implementation.md
 ```
 
 ## Learning path
@@ -49,6 +54,7 @@ deep-learning-research-notes/
 | 2 | [Image Classification](02-image-classification/README.md) | KNN, linear classifiers, Softmax, cross-entropy, and gradient descent, implemented from scratch |
 | 3 | [Regularization](03-regularization/README.md) | Why models overfit and how L1, L2, and Elastic Net control it |
 | 4 | [Convolutional Neural Networks](04-convolutional-neural-networks/README.md) | Convolution, pooling, feature hierarchies, training, and classic architectures |
+| 5 | [Generative Adversarial Networks](05-generative-adversarial-networks/README.md) | Generator vs. Discriminator, minimax game, mode collapse, DCGAN/CycleGAN/StyleGAN, and PyTorch code |
 
 Do not jump straight to CNNs. Courses 2 and 3 supply the loss functions, gradients, and generalization ideas that CNN training depends on.
 

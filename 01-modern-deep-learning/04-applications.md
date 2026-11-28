@@ -35,7 +35,7 @@ Common generative applications:
 - **Image captioning:** a CNN reads the image and a sequence model writes a description.
 - **Neural style transfer:** apply the visual style of one image to the content of another.
 - **Image generation:** create new images from noise or from text prompts.
-- **GANs:** a generator and a discriminator compete, pushing each other to improve.
+- **GANs:** a generator and a discriminator compete, pushing each other to improve. See [Course 5: Generative Adversarial Networks](../05-generative-adversarial-networks/README.md).
 - **Diffusion models:** learn to reverse a gradual noising process to create images.
 - **Transformer-based models:** generate images, text, and more by predicting the next piece of a sequence.
 

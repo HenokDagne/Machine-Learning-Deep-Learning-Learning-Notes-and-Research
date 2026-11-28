@@ -97,5 +97,116 @@ Plot `history` to watch the loss fall. A flat or rising curve usually means the 
 
 The `reg` term is L2 regularization, covered in [Course 3](../03-regularization/README.md).
 
+## 5.6 First-order vs. second-order optimization
+
+Optimization algorithms are grouped by the highest derivative they use to update parameters:
+
+- **First-order optimization** uses only **first derivatives** (the gradient $\nabla f(w)$). It knows *which way is downhill*, not *how curved the valley is*.
+- **Second-order optimization** uses both **first and second derivatives** (the gradient $\nabla f(w)$ and the **Hessian matrix** $H = \nabla^2 f(w)$). It measures local curvature, fits a quadratic bowl, and jumps toward the bottom of that bowl.
+
+![First-order vs. second-order optimization in 1D and 2D](../assets/images/first-vs-second-order-optimization.png)
+
+![3D loss surface and multiple optimization vectors comparing first-order and second-order steps](../assets/images/first-vs-second-order-3d-vectors.png)
+
+```mermaid
+flowchart LR
+    W["Current Weights w_t"] --> G["1st Derivative: Gradient g = ∇f(w_t)"]
+    G -->|"First-Order (GD, SGD, Adam)"| U1["Step: w_t - lr * g (Slope only)"]
+    G --> H["2nd Derivative: Hessian H = ∇²f(w_t)"]
+    H -->|"Second-Order (Newton's Method)"| U2["Step: w_t - H⁻¹ g (Slope + Curvature)"]
+```
+
+### Mathematical formulation (Taylor expansion)
+
+Consider taking a small step $\Delta w$ from the current point $w$.
+
+**1. First-order optimization (linear approximation):**
+
+Keep only the linear term of the Taylor series:
+
+$$f(w + \Delta w) \approx f(w) + \nabla f(w)^T \Delta w$$
+
+To decrease $f$ locally, step in the steepest descent direction $-\nabla f(w)$ with a chosen step size (learning rate) $\alpha$:
+
+$$w_{t+1} = w_t - \alpha \nabla f(w_t)$$
+
+Because a linear approximation has no minimum of its own, you **must** pick $\alpha$ carefully. In narrow, steep valleys, gradient descent zig-zags across the steep walls.
+
+**2. Second-order optimization (quadratic approximation & Newton's method):**
+
+Keep up to the quadratic curvature term of the Taylor series:
+
+$$f(w + \Delta w) \approx f(w) + \nabla f(w)^T \Delta w + \frac{1}{2}\Delta w^T H \Delta w$$
+
+where $H = \nabla^2 f(w) \in \mathbb{R}^{n \times n}$ is the **Hessian matrix** of second partial derivatives:
+
+$$H_{ij} = \frac{\partial^2 f}{\partial w_i \partial w_j}$$
+
+Assuming $H$ is positive definite (locally bowl-shaped), find the step $\Delta w$ that minimizes this quadratic bowl by setting its derivative with respect to $\Delta w$ to zero:
+
+$$\nabla f(w) + H\,\Delta w = 0 \implies \Delta w = -H^{-1}\nabla f(w)$$
+
+This gives **Newton's update rule**:
+
+$$w_{t+1} = w_t - H^{-1}\nabla f(w_t)$$
+
+Notice that $H^{-1}$ automatically rescales each direction by its curvature: large steps along flat directions, small steps along steep directions—and **no manual learning rate $\alpha$** is needed near the minimum.
+
+### Worked example by hand
+
+Minimize $f(w) = \frac{1}{4}w^4 - w + 2$ (true minimum at $w^* = 1$) starting from $w_0 = 2$:
+
+- First derivative: $f'(w) = w^3 - 1 \implies f'(2) = 7$
+- Second derivative: $f''(w) = 3w^2 \implies f''(2) = 12$
+
+| Step | First-order (GD, $\alpha = 0.1$) | Second-order (Newton: $w - f'(w)/f''(w)$) |
+|---|---|---|
+| $t=0$ | $w_0 = 2.000$ | $w_0 = 2.000$ |
+| $t=1$ | $2.0 - 0.1(7) = 1.300$ | $2.0 - 7/12 = 1.417$ |
+| $t=2$ | $1.3 - 0.1(1.197) = 1.180$ | $1.417 - 1.845/6.024 = 1.111$ |
+| $t=3$ | $1.180 - 0.1(0.643) = 1.116$ | $1.111 - 0.371/3.703 = 1.011$ |
+| $t=4$ | $1.116 - 0.1(0.390) = 1.077$ | $1.011 - 0.033/3.066 = 1.0001$ |
+
+Newton's method achieves **quadratic convergence** (the number of accurate digits roughly doubles each step), whereas gradient descent converges linearly.
+
+### Why deep learning mostly uses first-order methods
+
+| Property | First-Order (SGD, Adam) | Second-Order (Newton) | Quasi-Newton (L-BFGS) |
+|---|---|---|---|
+| Information used | Gradient $\nabla f$ | Gradient $\nabla f$ + Hessian $H$ | Gradient history $\approx H^{-1}$ |
+| Memory per step | $O(n)$ | $O(n^2)$ | $O(m \cdot n)$ |
+| Compute per step | $O(n)$ | $O(n^3)$ to invert $H$ | $O(m \cdot n)$ |
+| Convergence rate | Linear (needs tuning $\alpha$) | Quadratic near minimum | Superlinear |
+| Deep learning use | Standard for large models | Impractical for millions of weights | Useful for small/medium deterministic problems |
+
+For a neural network with $n = 10^8$ parameters, storing the $n \times n$ Hessian requires $10^{16}$ numbers (~40 exabytes), making exact Newton's method infeasible. Adaptive first-order optimizers like **Adam** and **RMSProp** bridge the gap cheaply by estimating only the *diagonal* curvature in $O(n)$ memory.
+
+### Python comparison: Gradient Descent vs. Newton's Method
+
+Compare both methods on the ill-conditioned 2D valley $f(w_1, w_2) = \frac{1}{2}(w_1^2 + 10w_2^2)$:
+
+```python
+import numpy as np
+
+def grad(w):
+    return np.array([w[0], 10.0 * w[1]])
+
+def hessian(_w):
+    return np.array([[1.0, 0.0],
+                     [0.0, 10.0]])
+
+# 1. First-order: Gradient Descent (15 steps)
+w_gd = np.array([-3.6, 1.2])
+for _ in range(15):
+    w_gd = w_gd - 0.16 * grad(w_gd)
+
+# 2. Second-order: Newton's Method (1 step!)
+w_newton = np.array([-3.6, 1.2])
+w_newton = w_newton - np.linalg.solve(hessian(w_newton), grad(w_newton))
+
+print("After 15 GD steps:    ", np.round(w_gd, 4))      # [-0.2633 -0.0006]
+print("After 1 Newton step:  ", np.round(w_newton, 4))  # [0. 0.]
+```
+
 ---
 Previous: [Softmax and Loss](04-softmax-and-loss.md) · Next: [Implementation and Project](06-implementation-and-project.md)
