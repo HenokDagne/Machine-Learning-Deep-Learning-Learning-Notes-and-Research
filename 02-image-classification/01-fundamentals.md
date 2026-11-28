@@ -2,15 +2,15 @@
 
 ## 1.1 Core concepts
 
-| Concept | Meaning |
-|---|---|
-| Computer vision | Getting computers to extract meaning from visual data |
-| Image classification | Assigning an image to one of a fixed set of categories |
-| Pixel | Smallest element of an image, stored as a number |
-| RGB channels | Red, green, and blue intensity layers that combine into color |
-| Class | A category the model can predict |
-| Feature | Information the model uses to decide |
-| Label | The correct category for a training example |
+| Concept              | Meaning                                                       |
+| -------------------- | ------------------------------------------------------------- |
+| Computer vision      | Getting computers to extract meaning from visual data         |
+| Image classification | Assigning an image to one of a fixed set of categories        |
+| Pixel                | Smallest element of an image, stored as a number              |
+| RGB channels         | Red, green, and blue intensity layers that combine into color |
+| Class                | A category the model can predict                              |
+| Feature              | Information the model uses to decide                          |
+| Label                | The correct category for a training example                   |
 
 A computer does not "see" a cat. It sees a grid of numbers. A $32\times32$ RGB image is an array of shape $32\times32\times3$, which is $3{,}072$ values, each usually between 0 and 255.
 
@@ -51,11 +51,11 @@ You could try to hand-code rules for "what makes a cat," but cats come in endles
 
 ## 1.5 Splitting the data
 
-| Set | Purpose |
-|---|---|
-| Training | Learn the model's parameters |
-| Validation | Tune hyperparameters |
-| Test | Final, honest evaluation (touch it once) |
+| Set        | Purpose                                  |
+| ---------- | ---------------------------------------- |
+| Training   | Learn the model's parameters             |
+| Validation | Tune hyperparameters                     |
+| Test       | Final, honest evaluation (touch it once) |
 
 Never tune your model on the test set. Doing so leaks information and makes your reported accuracy too optimistic.
 
@@ -88,4 +88,4 @@ Accuracy alone can mislead on imbalanced data, so check precision and recall too
 2. Build a tiny labeled dataset with three classes (cat, dog, car) and split it into training, validation, and test sets.
 
 ---
-Next: [K-Nearest Neighbors](02-knn.md)
+Previous: [Challenges and Practice](../01-modern-deep-learning/05-challenges-and-practice.md) · Next: [K-Nearest Neighbors](02-knn.md)

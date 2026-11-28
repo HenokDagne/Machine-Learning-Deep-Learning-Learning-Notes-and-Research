@@ -44,15 +44,15 @@ flowchart LR
 
 ## 1.5 Main components
 
-| Layer | Role |
-|---|---|
-| Input | Holds the image |
-| Convolution | Detects local patterns with learnable filters |
-| Activation | Adds nonlinearity (usually ReLU) |
-| Pooling | Reduces spatial dimensions |
-| Flatten | Reshapes feature maps into a vector |
-| Fully connected (dense) | Combines features for classification |
-| Output | Gives class scores or probabilities |
+| Layer                   | Role                                          |
+| ----------------------- | --------------------------------------------- |
+| Input                   | Holds the image                               |
+| Convolution             | Detects local patterns with learnable filters |
+| Activation              | Adds nonlinearity (usually ReLU)              |
+| Pooling                 | Reduces spatial dimensions                    |
+| Flatten                 | Reshapes feature maps into a vector           |
+| Fully connected (dense) | Combines features for classification          |
+| Output                  | Gives class scores or probabilities           |
 
 ---
-Next: [Convolution and Pooling](02-convolution-and-pooling.md)
+Previous: [Implementation and Revision](../03-regularization/04-implementation-and-revision.md) · Next: [Convolution and Pooling](02-convolution-and-pooling.md)

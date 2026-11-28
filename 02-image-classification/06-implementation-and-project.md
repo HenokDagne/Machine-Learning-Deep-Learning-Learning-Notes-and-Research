@@ -2,27 +2,27 @@
 
 ## 6.1 Tools
 
-| Tool | Used for |
-|---|---|
-| Python | Main language |
-| NumPy | Matrix math and from-scratch algorithms |
-| Matplotlib | Plotting images and loss curves |
-| PyTorch | Building and training neural networks |
-| Jupyter Notebook | Interactive experiments |
+| Tool             | Used for                                |
+| ---------------- | --------------------------------------- |
+| Python           | Main language                           |
+| NumPy            | Matrix math and from-scratch algorithms |
+| Matplotlib       | Plotting images and loss curves         |
+| PyTorch          | Building and training neural networks   |
+| Jupyter Notebook | Interactive experiments                 |
 
 ## 6.2 Implementation sequence
 
-| No. | Implement | With |
-|---|---|---|
-| 1 | Image loading and visualization | NumPy, Matplotlib |
-| 2 | L1 and L2 distance | NumPy |
-| 3 | KNN | NumPy |
-| 4 | Cross-validation | NumPy |
-| 5 | Linear classifier | NumPy |
-| 6 | Softmax | NumPy |
-| 7 | Cross-entropy | NumPy |
-| 8 | Gradient descent | NumPy |
-| 9 | Training pipeline | PyTorch |
+| No. | Implement                       | With              |
+| --- | ------------------------------- | ----------------- |
+| 1   | Image loading and visualization | NumPy, Matplotlib |
+| 2   | L1 and L2 distance              | NumPy             |
+| 3   | KNN                             | NumPy             |
+| 4   | Cross-validation                | NumPy             |
+| 5   | Linear classifier               | NumPy             |
+| 6   | Softmax                         | NumPy             |
+| 7   | Cross-entropy                   | NumPy             |
+| 8   | Gradient descent                | NumPy             |
+| 9   | Training pipeline               | PyTorch           |
 
 ## 6.3 Dataset: CIFAR-10
 
@@ -34,18 +34,18 @@ Small enough to run on a laptop, rich enough to show the limits of KNN and linea
 
 ## 6.4 Final project: an image classification system
 
-| Phase | Task |
-|---|---|
-| 1 | Download and explore CIFAR-10 |
-| 2 | Preprocess images |
-| 3 | Implement KNN |
-| 4 | Compare L1 and L2 distances |
-| 5 | Tune K using validation data |
-| 6 | Implement a linear classifier |
-| 7 | Implement Softmax and cross-entropy |
-| 8 | Train with gradient descent |
-| 9 | Evaluate model performance |
-| 10 | Compare KNN and the linear classifier |
+| Phase | Task                                  |
+| ----- | ------------------------------------- |
+| 1     | Download and explore CIFAR-10         |
+| 2     | Preprocess images                     |
+| 3     | Implement KNN                         |
+| 4     | Compare L1 and L2 distances           |
+| 5     | Tune K using validation data          |
+| 6     | Implement a linear classifier         |
+| 7     | Implement Softmax and cross-entropy   |
+| 8     | Train with gradient descent           |
+| 9     | Evaluate model performance            |
+| 10    | Compare KNN and the linear classifier |
 
 **Deliverables:** Python source code, Jupyter notebooks, short mathematical explanations, training and evaluation results, an accuracy comparison, loss plots, and a short write-up.
 
@@ -75,4 +75,4 @@ Topics to study next: the perceptron, artificial neurons, activation functions, 
 For images specifically, the next step is the CNN: convolution, filters, feature maps, stride, padding, pooling, and fully connected layers. That is the subject of [Course 4](../04-convolutional-neural-networks/README.md). First, read [Course 3 on regularization](../03-regularization/README.md), because every real training run has to deal with overfitting.
 
 ---
-Previous: [Optimization](05-optimization.md) · Next course: [Regularization](../03-regularization/README.md)
+Previous: [Optimization](05-optimization.md) · Next: [Overfitting and Generalization](../03-regularization/01-overfitting-and-generalization.md)

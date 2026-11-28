@@ -2,14 +2,14 @@
 
 ## 5.1 Challenges and ethical considerations
 
-| Issue | Why it matters |
-|---|---|
-| **Dataset bias** | If training data under-represents some groups or conditions, the model performs worse for them |
-| **Data privacy** | Training data can contain personal information that must be protected |
-| **Interpretability** | Deep models are hard to inspect, which makes errors hard to explain |
-| **Explainable AI** | Techniques that show *why* a model made a decision, important in regulated fields |
-| **Computational cost** | Training large models needs expensive hardware |
-| **Energy use** | Large-scale training has a real environmental footprint |
+| Issue                     | Why it matters                                                                                                        |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Dataset bias**          | If training data under-represents some groups or conditions, the model performs worse for them                        |
+| **Data privacy**          | Training data can contain personal information that must be protected                                                 |
+| **Interpretability**      | Deep models are hard to inspect, which makes errors hard to explain                                                   |
+| **Explainable AI**        | Techniques that show *why* a model made a decision, important in regulated fields                                     |
+| **Computational cost**    | Training large models needs expensive hardware                                                                        |
+| **Energy use**            | Large-scale training has a real environmental footprint                                                               |
 | **High-stakes decisions** | Hiring, lending, and healthcare systems can harm people if biased or wrong, so they need auditing and human oversight |
 
 ## 5.2 Practical lab: a basic neural network on CIFAR-10
@@ -80,4 +80,4 @@ print("Predicted class index:", np.argmax(pred))
 Expect modest accuracy (roughly 45–55%). A plain fully connected network ignores image structure. That limitation is exactly why [CNNs](../04-convolutional-neural-networks/README.md) exist.
 
 ---
-Previous: [Applications](04-applications.md) · Next course: [Image Classification](../02-image-classification/README.md)
+Previous: [Applications](04-applications.md) · Next: [Fundamentals of Image Classification](../02-image-classification/01-fundamentals.md)

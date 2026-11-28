@@ -6,12 +6,12 @@ Most models in Courses 2–4 are **discriminative**: they take an image $x$ and 
 
 A **generative** model instead learns the underlying **data distribution** $P(x)$ (or $P(x \mid y)$) so that it can **synthesize brand-new samples** that look like they came from the training set.
 
-| Aspect | Discriminative Model | Generative Model (GAN) |
-|---|---|---|
-| Goal | Classify or predict a label from data | Generate new, realistic data samples |
-| Learns | Decision boundary $P(y \mid x)$ | Data distribution $p_{\text{data}}(x)$ |
-| Example input → output | Image → `"cat"` (92%) | Random noise $z$ → New cat image |
-| Examples | Linear classifier, ResNet, ViT | GAN, VAE, Diffusion model |
+| Aspect                 | Discriminative Model                  | Generative Model (GAN)                 |
+| ---------------------- | ------------------------------------- | -------------------------------------- |
+| Goal                   | Classify or predict a label from data | Generate new, realistic data samples   |
+| Learns                 | Decision boundary $P(y \mid x)$       | Data distribution $p_{\text{data}}(x)$ |
+| Example input → output | Image → `"cat"` (92%)                 | Random noise $z$ → New cat image       |
+| Examples               | Linear classifier, ResNet, ViT        | GAN, VAE, Diffusion model              |
 
 ```mermaid
 flowchart LR
@@ -71,4 +71,4 @@ sequenceDiagram
 - **Art, design, and editing:** realistic face editing, style transfer, and texture synthesis (StyleGAN).
 
 ---
-Next: [Math and Training Dynamics](02-math-and-training.md)
+Previous: [Practical CNN Implementation](../04-convolutional-neural-networks/05-implementation.md) · Next: [Math and Training Dynamics](02-math-and-training.md)

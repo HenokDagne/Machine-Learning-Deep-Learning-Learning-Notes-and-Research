@@ -137,4 +137,4 @@ print("dog" if prob > 0.5 else "cat", f"({prob:.2f})")
 - Try transfer learning (for example MobileNetV2 pretrained on ImageNet) and compare it with your own network.
 
 ---
-Previous: [Training and Architectures](04-training-and-architectures.md) · Back to [main index](../README.md)
+Previous: [Training and Architectures](04-training-and-architectures.md) · Next: [GAN Fundamentals](../05-generative-adversarial-networks/01-gan-fundamentals.md)

@@ -110,30 +110,30 @@ loss = criterion(model(inputs), labels) + l1_lambda * l1_penalty
 
 ![L1 vs. L2 per-weight penalty contributions and quick revision summary](../assets/images/l1-l2-penalty-comparison.png)
 
-| Concept | Remember |
-|---|---|
-| Regularization | Controls model complexity |
-| Overfitting | Model memorizes training data |
-| L1 | Absolute-value penalty |
-| L2 | Squared-weight penalty |
-| Sparsity | Many weights become zero |
-| Weight decay | Shrinks weight magnitude each step |
-| Lambda | Controls penalty strength |
-| Elastic Net | Combines L1 and L2 |
-| Tuning | Choose $\lambda$ using validation data |
+| Concept        | Remember                               |
+| -------------- | -------------------------------------- |
+| Regularization | Controls model complexity              |
+| Overfitting    | Model memorizes training data          |
+| L1             | Absolute-value penalty                 |
+| L2             | Squared-weight penalty                 |
+| Sparsity       | Many weights become zero               |
+| Weight decay   | Shrinks weight magnitude each step     |
+| Lambda         | Controls penalty strength              |
+| Elastic Net    | Combines L1 and L2                     |
+| Tuning         | Choose $\lambda$ using validation data |
 
 ## 4.6 Formula sheet
 
-| Item | Formula |
-|---|---|
-| General | $J(W)=L(W)+\lambda R(W)$ |
-| L1 | $J(W)=L(W)+\lambda\sum_i\lvert w_i\rvert$ |
-| L2 | $J(W)=L(W)+\lambda\sum_i w_i^2$ |
-| L1 gradient term | $\lambda\,\mathrm{sign}(w_i)$ |
-| L2 gradient term | $2\lambda w_i$ |
-| Elastic Net | $J(W)=L(W)+\lambda_1\sum_i\lvert w_i\rvert+\lambda_2\sum_i w_i^2$ |
+| Item             | Formula                                                           |
+| ---------------- | ----------------------------------------------------------------- |
+| General          | $J(W)=L(W)+\lambda R(W)$                                          |
+| L1               | $J(W)=L(W)+\lambda\sum_i\lvert w_i\rvert$                         |
+| L2               | $J(W)=L(W)+\lambda\sum_i w_i^2$                                   |
+| L1 gradient term | $\lambda\,\mathrm{sign}(w_i)$                                     |
+| L2 gradient term | $2\lambda w_i$                                                    |
+| Elastic Net      | $J(W)=L(W)+\lambda_1\sum_i\lvert w_i\rvert+\lambda_2\sum_i w_i^2$ |
 
 **Main takeaway:** L1 encourages sparse weights by potentially setting some to zero, while L2 discourages large weights by shrinking them. Both help networks generalize to unseen data.
 
 ---
-Previous: [Regularization in Neural Networks](03-regularization-in-neural-networks.md) · Next course: [Convolutional Neural Networks](../04-convolutional-neural-networks/README.md)
+Previous: [Regularization in Neural Networks](03-regularization-in-neural-networks.md) · Next: [Foundations and Architecture](../04-convolutional-neural-networks/01-foundations-and-architecture.md)

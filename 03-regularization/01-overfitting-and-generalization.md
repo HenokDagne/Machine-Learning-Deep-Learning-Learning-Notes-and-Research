@@ -18,11 +18,11 @@ The weights are found by minimizing a loss function.
 A loss function measures how far predictions are from the truth.
 
 | Actual | Predicted | Loss |
-|---|---|---|
-| Cat | Cat | Low |
-| Cat | Dog | High |
-| Dog | Dog | Low |
-| Dog | Cat | High |
+| ------ | --------- | ---- |
+| Cat    | Cat       | Low  |
+| Cat    | Dog       | High |
+| Dog    | Dog       | Low  |
+| Dog    | Cat       | High |
 
 For classification, the standard choice is cross-entropy:
 
@@ -34,21 +34,21 @@ Minimizing training loss alone does **not** guarantee good performance on new da
 
 ## 1.3 Underfitting, good fit, overfitting
 
-| | Training performance | Unseen-data performance | What is happening |
-|---|---|---|---|
-| Underfitting | Poor | Poor | Model too simple to capture the pattern |
-| Good fit | Good | Good | Model learned real structure |
-| Overfitting | Excellent | Poor | Model memorized noise and quirks of the training set |
+|              | Training performance | Unseen-data performance | What is happening                                    |
+| ------------ | -------------------- | ----------------------- | ---------------------------------------------------- |
+| Underfitting | Poor                 | Poor                    | Model too simple to capture the pattern              |
+| Good fit     | Good                 | Good                    | Model learned real structure                         |
+| Overfitting  | Excellent            | Poor                    | Model memorized noise and quirks of the training set |
 
 ![Underfitting, Good Fit, and Overfitting comparison](../assets/images/underfitting-overfitting.jpg)
 
 ## 1.4 Bias and variance
 
-| Concept | Meaning |
-|---|---|
-| High bias | Model is too simple; systematic errors |
-| High variance | Model is too sensitive to the particular training set |
-| Low bias, low variance | Captures real patterns and generalizes |
+| Concept                | Meaning                                               |
+| ---------------------- | ----------------------------------------------------- |
+| High bias              | Model is too simple; systematic errors                |
+| High variance          | Model is too sensitive to the particular training set |
+| Low bias, low variance | Captures real patterns and generalizes                |
 
 Regularization mainly reduces variance by limiting how complex the model can get.
 
@@ -69,4 +69,4 @@ flowchart LR
 **Key question:** how do we stop a model from learning needlessly complicated patterns? The answer is to make complexity costly. That is regularization.
 
 ---
-Next: [L1 and L2](02-l1-and-l2.md)
+Previous: [Implementation and Project](../02-image-classification/06-implementation-and-project.md) · Next: [L1 and L2](02-l1-and-l2.md)

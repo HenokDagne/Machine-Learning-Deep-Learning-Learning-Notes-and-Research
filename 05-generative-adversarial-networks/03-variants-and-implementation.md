@@ -6,13 +6,13 @@ Vanilla MLPs struggle to generate sharp images. Researchers introduced specializ
 
 ![Key GAN Architectures at a Glance](../assets/images/gan-variants-comparison.png)
 
-| Variant | Key Idea | What It Enables |
-|---|---|---|
-| **DCGAN** (2015) | Replaces pooling/dense layers with strided convolutions, transposed convolutions, `BatchNorm`, and `LeakyReLU` | Crisp, stable image generation |
-| **Conditional GAN (cGAN)** | Feeds class label $y$ (or text/image) into both $G(z, y)$ and $D(x, y)$ | Controlled generation (e.g., "generate a `7`") |
-| **WGAN / WGAN-GP** (2017) | Replaces JS divergence with Wasserstein (Earth Mover's) distance + gradient penalty | Smooth, meaningful loss curves and far less mode collapse |
-| **CycleGAN** (2017) | Uses two Generators and a **cycle-consistency loss** ($F(G(x)) \approx x$) | Unpaired image-to-image translation (e.g., horse ↔ zebra) |
-| **StyleGAN** (2018+) | Maps $z$ to an intermediate style space $w$ injected at every resolution via AdaIN | Photorealistic faces and fine-grained control of pose, hair, lighting |
+| Variant                    | Key Idea                                                                                                       | What It Enables                                                       |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **DCGAN** (2015)           | Replaces pooling/dense layers with strided convolutions, transposed convolutions, `BatchNorm`, and `LeakyReLU` | Crisp, stable image generation                                        |
+| **Conditional GAN (cGAN)** | Feeds class label $y$ (or text/image) into both $G(z, y)$ and $D(x, y)$                                        | Controlled generation (e.g., "generate a `7`")                        |
+| **WGAN / WGAN-GP** (2017)  | Replaces JS divergence with Wasserstein (Earth Mover's) distance + gradient penalty                            | Smooth, meaningful loss curves and far less mode collapse             |
+| **CycleGAN** (2017)        | Uses two Generators and a **cycle-consistency loss** ($F(G(x)) \approx x$)                                     | Unpaired image-to-image translation (e.g., horse ↔ zebra)             |
+| **StyleGAN** (2018+)       | Maps $z$ to an intermediate style space $w$ injected at every resolution via AdaIN                             | Photorealistic faces and fine-grained control of pose, hair, lighting |
 
 ```mermaid
 flowchart LR
@@ -113,4 +113,4 @@ def train_step(real_images):
 - **Always `.detach()` fake samples** when updating $D$, otherwise PyTorch backpropagates into $G$ unnecessarily.
 
 ---
-Previous: [Math and Training Dynamics](02-math-and-training.md) · Back to [Course 5 Overview](README.md)
+Previous: [Math and Training Dynamics](02-math-and-training.md) · Back to [Table of Contents](../README.md)
