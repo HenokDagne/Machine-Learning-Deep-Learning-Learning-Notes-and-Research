@@ -42,6 +42,15 @@ The **learning rate** is usually the most important hyperparameter to tune. See 
 | 2017 | **MobileNet** | Depthwise-separable convolutions for phones and embedded devices |
 | 2019 | **EfficientNet** | Scales depth, width, and resolution together in a balanced way |
 
+```mermaid
+flowchart LR
+    A1["1998: LeNet-5"] --> A2["2012: AlexNet"]
+    A2 --> A3["2014: VGGNet & GoogLeNet"]
+    A3 --> A4["2015: ResNet (Skip Connections)"]
+    A4 --> A5["2017: MobileNet"]
+    A5 --> A6["2019: EfficientNet"]
+```
+
 When you study each one, ask three questions: what problem did it solve, what was the main design idea, and what trade-off did it make between accuracy and cost?
 
 ---

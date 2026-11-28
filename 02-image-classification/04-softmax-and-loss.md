@@ -20,6 +20,14 @@ Scores: $s=[2.0,\;1.0,\;0.1]$
 | Sum | 11.212 | | |
 | Probability | 0.659 | 0.242 | 0.099 |
 
+```mermaid
+flowchart LR
+    S["Raw Scores (Logits): [2.0, 1.0, 0.1]"] --> E["Exponentiate: [7.389, 2.718, 1.105]"]
+    E --> N["Divide by Sum (11.212)"]
+    N --> P["Probabilities: [0.659, 0.242, 0.099]"]
+    P --> L["Cross-Entropy Loss: -log(p_true)"]
+```
+
 ### Numerical stability
 
 Large scores make $e^{s}$ overflow. Subtracting the maximum score first gives the same result and avoids this:

@@ -9,6 +9,8 @@ They follow the Stanford CS231n style of teaching: understand the idea, work the
 ```
 deep-learning-research-notes/
 ├── README.md
+├── assets/
+│   └── images/
 ├── 01-modern-deep-learning/
 │   ├── README.md
 │   ├── 01-introduction.md
@@ -62,6 +64,7 @@ Do not jump straight to CNNs. Courses 2 and 3 supply the loss functions, gradien
 ## Notes on formatting
 
 - Math uses LaTeX (`$...$` and `$$...$$`), which GitHub renders automatically.
+- Diagrams use [Mermaid](https://mermaid.js.org/) fenced code blocks (` ```mermaid `), and visual illustrations live in [`assets/images/`](assets/images/).
 - Each file ends with a link to the next one.
 - Code examples use NumPy for algorithms built from scratch, and PyTorch or TensorFlow/Keras for training pipelines.
 

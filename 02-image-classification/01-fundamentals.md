@@ -57,6 +57,17 @@ You could try to hand-code rules for "what makes a cat," but cats come in endles
 
 Never tune your model on the test set. Doing so leaks information and makes your reported accuracy too optimistic.
 
+```mermaid
+flowchart LR
+    RAW["Raw Labeled Dataset"] --> PREP["Resize, Normalize & Augment"]
+    PREP --> TR["Training Set (Learn Parameters)"]
+    PREP --> VAL["Validation Set (Tune Hyperparameters)"]
+    PREP --> TS["Test Set (Final Honest Score)"]
+    TR --> MOD["Trained Model"]
+    VAL --> MOD
+    MOD --> TS
+```
+
 ## 1.6 Evaluation basics
 
 - **Accuracy:** fraction of correct predictions

@@ -36,6 +36,14 @@ It is useful when you want feature selection and controlled weight size at the s
 | Data augmentation | Increase variety in the training data |
 | Early stopping | Stop when validation performance starts to get worse |
 
+```mermaid
+flowchart TD
+    IN["Training Data"] -->|"Data Augmentation"| NET["Neural Network"]
+    NET -->|"L1 / L2 / Elastic Net"| W["Weights (Penalized)"]
+    NET -->|"Dropout"| H["Hidden Units (Randomly Masked)"]
+    NET -->|"Monitor Val Loss"| ES["Early Stopping"]
+```
+
 ## 3.5 Do not confuse these
 
 | Technique | Purpose |

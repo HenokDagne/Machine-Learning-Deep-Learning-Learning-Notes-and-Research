@@ -29,22 +29,15 @@ A $3\times3$ filter over 3 channels has only 27 weights plus a bias, no matter h
 
 ## 1.4 The overall workflow
 
-```
-Input image (H × W × C)
-        ↓
-Convolution       → extract features with filters
-        ↓
-ReLU              → add nonlinearity
-        ↓
-Pooling           → shrink spatial size
-        ↓
-(repeat several times: increasingly complex features)
-        ↓
-Flatten           → turn feature maps into a vector
-        ↓
-Fully connected   → combine features into class evidence
-        ↓
-Output            → predicted class and probability
+```mermaid
+flowchart LR
+    IN["Input Image (H x W x C)"] --> CONV["Convolution (Filters)"]
+    CONV --> RELU["ReLU (Nonlinearity)"]
+    RELU --> POOL["Pooling (Downsample)"]
+    POOL -->|"Repeat N times"| CONV
+    POOL --> FLAT["Flatten"]
+    FLAT --> FC["Fully Connected"]
+    FC --> OUT["Output Probabilities"]
 ```
 
 ## 1.5 Main components

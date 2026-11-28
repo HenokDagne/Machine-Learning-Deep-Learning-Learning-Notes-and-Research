@@ -16,6 +16,12 @@ $$J(W)=L(W)+\lambda R(W)$$
 
 The model now balances two goals: fit the data, and keep the weights simple.
 
+```mermaid
+flowchart TD
+    OBJ["Total Objective: J(W) = L(W) + lambda * R(W)"] --> L1["L1 (Lasso): sum |w_i| -> Sparse Weights (Feature Selection)"]
+    OBJ --> L2["L2 (Ridge): sum w_i^2 -> Small Smooth Weights (Weight Decay)"]
+```
+
 ## 2.2 The role of lambda
 
 - $\lambda=0$: no penalty, no regularization.
@@ -117,6 +123,8 @@ The two penalties live on different scales, so a $\lambda$ that works for one wi
 ### Geometric intuition
 
 In two dimensions, the L1 constraint region is a **diamond** and the L2 region is a **circle**. The diamond's corners sit on the axes, so the optimum often lands where one weight is exactly zero. The circle's smooth edge gives small but nonzero weights.
+
+![Geometric comparison of L1 diamond vs L2 circle regularization](../assets/images/l1-vs-l2-geometry.jpg)
 
 ---
 Previous: [Overfitting and Generalization](01-overfitting-and-generalization.md) · Next: [Regularization in Neural Networks](03-regularization-in-neural-networks.md)

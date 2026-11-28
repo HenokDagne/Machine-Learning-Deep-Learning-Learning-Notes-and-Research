@@ -40,6 +40,8 @@ Minimizing training loss alone does **not** guarantee good performance on new da
 | Good fit | Good | Good | Model learned real structure |
 | Overfitting | Excellent | Poor | Model memorized noise and quirks of the training set |
 
+![Underfitting, Good Fit, and Overfitting comparison](../assets/images/underfitting-overfitting.jpg)
+
 ## 1.4 Bias and variance
 
 | Concept | Meaning |
@@ -49,6 +51,12 @@ Minimizing training loss alone does **not** guarantee good performance on new da
 | Low bias, low variance | Captures real patterns and generalizes |
 
 Regularization mainly reduces variance by limiting how complex the model can get.
+
+```mermaid
+flowchart LR
+    U["Too Simple -> High Bias (Underfitting)"] --> G["Balanced Complexity -> Good Generalization"]
+    G --> O["Too Complex -> High Variance (Overfitting)"]
+```
 
 ## 1.5 Why overfitting happens
 

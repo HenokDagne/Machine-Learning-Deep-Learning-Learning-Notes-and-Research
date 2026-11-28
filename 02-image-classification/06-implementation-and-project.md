@@ -58,6 +58,16 @@ A single linear transformation can only draw straight boundaries. Real images ar
 - **Hidden layers** that build intermediate representations.
 - **Nonlinear activations** (ReLU, sigmoid, tanh) between layers.
 
+```mermaid
+flowchart LR
+    subgraph Linear["Linear Classifier"]
+        LX["Input x"] --> LW["Wx + b"] --> LS["Scores"]
+    end
+    subgraph MLP["2-Layer Neural Network"]
+        NX["Input x"] --> NH1["W1x + b1"] --> NR["ReLU"] --> NH2["W2h + b2"] --> NS["Scores"]
+    end
+```
+
 Topics to study next: the perceptron, artificial neurons, activation functions, hidden layers, multilayer perceptrons (MLPs), forward propagation, and backpropagation.
 
 For images specifically, the next step is the CNN: convolution, filters, feature maps, stride, padding, pooling, and fully connected layers. That is the subject of [Course 4](../04-convolutional-neural-networks/README.md). First, read [Course 3 on regularization](../03-regularization/README.md), because every real training run has to deal with overfitting.

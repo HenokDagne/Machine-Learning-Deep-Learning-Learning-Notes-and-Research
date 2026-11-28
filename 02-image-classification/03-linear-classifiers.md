@@ -24,6 +24,8 @@ For CIFAR-10, $D=3072$ and $C=10$, so $W$ is $10\times3072$ and $b$ has 10 entri
 2. **Visual:** each row of $W$, reshaped to image size, is a class template. Scores measure how well the image matches each template.
 3. **Geometric:** each class score defines a hyperplane in pixel space, and the decision boundaries between classes are linear.
 
+![Linear classifier template matching and linear decision boundaries](../assets/images/linear-classifier-templates.jpg)
+
 ## 3.4 Decision boundaries
 
 - A linear classifier splits the space with straight lines (planes, hyperplanes in higher dimensions).

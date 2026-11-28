@@ -87,6 +87,17 @@ def build_model():
     ])
 ```
 
+```mermaid
+flowchart LR
+    I["Input (128x128x3)"] --> PP["Rescale + RandomFlip"]
+    PP --> C1["Conv2D 32 + MaxPool"]
+    C1 --> C2["Conv2D 64 + MaxPool"]
+    C2 --> C3["Conv2D 128 + MaxPool"]
+    C3 --> FL["Flatten"]
+    FL --> D1["Dense 128 + Dropout 0.5"]
+    D1 --> OUT["Dense 1 (Sigmoid)"]
+```
+
 **Train** (`src/train.py`)
 
 ```python

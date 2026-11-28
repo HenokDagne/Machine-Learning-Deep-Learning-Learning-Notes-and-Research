@@ -8,6 +8,8 @@ KNN classifies a new image by finding the training images most similar to it and
 - **Lazy:** there is no training step; all work happens at prediction time.
 - **Non-parametric:** it makes no assumption about the shape of the data.
 
+![KNN decision boundary comparison for K=1 and K=5](../assets/images/knn-decision-boundary.jpg)
+
 ## 2.2 Distance metrics
 
 Similarity is measured by distance.
@@ -78,6 +80,16 @@ When data is limited, **K-fold cross-validation** gives a more reliable estimate
 2. For each fold, train on the other folds and validate on this one.
 3. Average the validation scores.
 4. Pick the hyperparameter value with the best average.
+
+```mermaid
+flowchart TD
+    D["Full Training Data"] --> F1["Fold 1: Val | Folds 2-5: Train"]
+    D --> F2["Fold 2: Val | Folds 1,3-5: Train"]
+    D --> F3["Fold 3: Val | Folds 1-2,4-5: Train"]
+    D --> F4["Fold 4: Val | Folds 1-3,5: Train"]
+    D --> F5["Fold 5: Val | Folds 1-4: Train"]
+    F1 & F2 & F3 & F4 & F5 --> AVG["Average Validation Accuracy -> Pick Best K"]
+```
 
 **Assignment:** compare $K = 1, 3, 5, 7, 9$ with 5-fold cross-validation and pick the best.
 

@@ -12,6 +12,8 @@ These three terms are nested, not interchangeable.
 AI  ⊃  Machine Learning  ⊃  Deep Learning
 ```
 
+![Nested relationship between AI, Machine Learning, and Deep Learning](../assets/images/ai-ml-dl-venn.jpg)
+
 ### Traditional ML vs. deep learning
 
 | | Traditional ML | Deep learning |
@@ -46,6 +48,16 @@ Deep learning trains artificial neural networks, which are layered functions tha
 3. Work out how each weight contributed to the error (**backpropagation**).
 4. Nudge the weights to reduce the error (**gradient descent**).
 5. Repeat over many examples until performance stops improving.
+
+```mermaid
+flowchart LR
+    A["Input Data"] --> B["Forward Propagation"]
+    B --> C["Prediction"]
+    C --> D["Loss Function (Compare to True Label)"]
+    D --> E["Backpropagation (Compute Gradients)"]
+    E --> F["Gradient Descent (Update Weights)"]
+    F -->|"Repeat over epochs"| B
+```
 
 The math behind this loop is in [Math Foundations](03-math-foundations.md).
 

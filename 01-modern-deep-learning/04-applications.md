@@ -19,6 +19,13 @@ Classify every pixel.
 - **Instance segmentation:** separate individual objects of the same class (car 1, car 2).
 - **Panoptic segmentation:** combines both.
 
+```mermaid
+flowchart TD
+    IMG["Input Image"] --> CLS["Image Classification: Whole-image label"]
+    IMG --> DET["Object Detection: Bounding boxes + labels"]
+    IMG --> SEG["Image Segmentation: Per-pixel class masks"]
+```
+
 ## 4.2 Generative deep learning
 
 **Discriminative models** learn to tell classes apart: given $x$, predict $y$. **Generative models** learn what the data itself looks like, so they can produce new examples.

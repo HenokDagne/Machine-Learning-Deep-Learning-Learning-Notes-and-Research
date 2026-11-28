@@ -11,6 +11,8 @@ A **kernel** (or **filter**) is a small matrix of weights, for example $3\times3
 
 The grid of outputs is a **feature map**. It shows where in the image the filter's pattern was found.
 
+![CNN convolution kernel, ReLU activation, and 2x2 max pooling](../assets/images/cnn-convolution-pooling.jpg)
+
 **Example.** Kernel $\begin{bmatrix}1&0&-1\\1&0&-1\\1&0&-1\end{bmatrix}$ responds strongly to vertical edges: it gives a large value where the left side is bright and the right side is dark.
 
 > Deep learning libraries actually compute *cross-correlation* (no kernel flip) and call it convolution. Since the kernel is learned, the difference does not matter in practice.
@@ -61,6 +63,13 @@ Pooling shrinks feature maps. It reduces computation and makes the network a bit
 | Global average pooling | Averages each whole feature map to a single number |
 
 A $2\times2$ max pool with stride 2 halves height and width: a $28\times28$ map becomes $14\times14$.
+
+```mermaid
+flowchart LR
+    I["Input Patch (5x5)"] -->|"3x3 Kernel"| FM["Feature Map (3x3)"]
+    FM -->|"ReLU: max(0, x)"| R["Activated Map (3x3)"]
+    R -->|"2x2 Max Pool"| P["Pooled Output (2x2)"]
+```
 
 **Trade-off:** pooling discards detail. Too much of it can lose information needed for fine-grained tasks.
 

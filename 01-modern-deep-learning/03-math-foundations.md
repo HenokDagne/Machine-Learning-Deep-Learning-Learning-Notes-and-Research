@@ -11,6 +11,16 @@ $$z = \sum_{i=1}^{n} w_i x_i + b, \qquad a = f(z)$$
 - $b$ is the bias
 - $a$ is the neuron's output
 
+```mermaid
+flowchart LR
+    X1["x1"] -->|"w1"| SUM["Weighted Sum (z = Σ w·x + b)"]
+    X2["x2"] -->|"w2"| SUM
+    XN["xn"] -->|"wn"| SUM
+    B["Bias (b)"] --> SUM
+    SUM --> ACT["Activation f(z)"]
+    ACT --> OUT["Output a"]
+```
+
 ## 3.2 Activation functions
 
 Without a nonlinear activation, stacking layers would collapse into a single linear transformation, no matter how deep the network is. Activations are what give depth its power.
@@ -34,6 +44,8 @@ A loss function turns "how wrong is the prediction?" into a single number that t
 Cross-entropy punishes confident wrong answers heavily, which is why it is the standard for classification.
 
 ## 3.4 How a network learns
+
+![Artificial neuron forward pass and backpropagation training loop](../assets/images/neural-network-loop.jpg)
 
 1. **Forward propagation:** compute predictions layer by layer.
 2. **Loss calculation:** measure the error.

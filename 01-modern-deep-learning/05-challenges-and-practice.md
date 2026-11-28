@@ -24,6 +24,15 @@
 6. Evaluate accuracy and loss.
 7. Test predictions on new images.
 
+```mermaid
+flowchart LR
+    D["CIFAR-10 (32x32x3)"] --> N["Normalize [0, 1]"]
+    N --> F["Flatten (3072)"]
+    F --> D1["Dense 256 (ReLU)"]
+    D1 --> D2["Dense 128 (ReLU)"]
+    D2 --> OUT["Dense 10 (Softmax)"]
+```
+
 ```bash
 pip install tensorflow matplotlib
 ```

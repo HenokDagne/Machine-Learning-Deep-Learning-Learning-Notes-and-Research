@@ -11,9 +11,24 @@
 | 2006 onward | Renewed interest in deep networks, helped by better training methods |
 | 2012 | **AlexNet** wins the ImageNet challenge by a large margin and starts the modern deep learning wave |
 
+```mermaid
+flowchart LR
+    M1["1943–58: McCulloch-Pitts & Perceptron"] --> M2["1970s: First AI Winter"]
+    M2 --> M3["1986: Backpropagation"]
+    M3 --> M4["1998: LeNet-5 CNN"]
+    M4 --> M5["2012: AlexNet (ImageNet)"]
+```
+
 ## 2.2 Three drivers behind the revolution
 
 Deep learning did not take off because of one invention. Three things matured together.
+
+```mermaid
+flowchart TD
+    A["GPU Compute (Parallel Matrix Ops)"] --> D["Modern Deep Learning"]
+    B["Large-Scale Data (e.g., ImageNet)"] --> D
+    C["Algorithmic Advances (ReLU, Adam, ResNet)"] --> D
+```
 
 ### A. Computational power
 

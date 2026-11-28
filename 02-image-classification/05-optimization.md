@@ -20,6 +20,8 @@ $\alpha$ is the **learning rate**.
 - Too small: training is painfully slow.
 - Just right: the loss falls smoothly and settles.
 
+![Gradient descent on a loss landscape and learning rate comparison](../assets/images/gradient-descent-landscape.jpg)
+
 One **iteration** is one update. One **epoch** is one pass through the whole training set.
 
 ## 5.3 Variants
@@ -40,6 +42,15 @@ Backpropagation computes all gradients efficiently:
 1. **Forward pass:** compute the output and loss, storing intermediate values in a computational graph.
 2. **Backward pass:** walk the graph in reverse, applying the chain rule at each node.
 3. **Update:** use the gradients to adjust weights.
+
+```mermaid
+flowchart LR
+    X["Input x, Weights W"] -->|"Forward Pass"| S["Scores s = Wx + b"]
+    S -->|"Forward Pass"| L["Softmax + Loss L"]
+    L -->|"Backward Pass: dL/ds"| DS["Score Gradients"]
+    DS -->|"Backward Pass: Chain Rule"| DW["Weight Gradients dW, db"]
+    DW -->|"Update: W - lr * dW"| X
+```
 
 For Softmax with cross-entropy, the gradient with respect to the scores has a simple form: the predicted probabilities, with 1 subtracted at the correct class, divided by the batch size.
 

@@ -10,6 +10,8 @@ CNNs build understanding in layers:
 | Middle layers | Textures, corners, simple shapes |
 | Deep layers | Object parts and whole-object patterns (eyes, wheels, faces) |
 
+![CNN feature hierarchy from raw pixels to class probabilities](../assets/images/cnn-feature-hierarchy.jpg)
+
 Nobody programs these detectors. They emerge from training. Early filters in many networks look like edge and color detectors, which resembles what is known about early visual processing in animals.
 
 ## 3.2 Feature maps
@@ -25,6 +27,12 @@ The **receptive field** of a neuron is the region of the original image that can
 - A neuron in the first conv layer with a $3\times3$ kernel sees a $3\times3$ patch.
 - Stacking layers (and pooling) expands what deeper neurons see.
 - Two stacked $3\times3$ convolutions cover a $5\times5$ region, three cover $7\times7$.
+
+```mermaid
+flowchart LR
+    P["Input Region (5x5)"] -->|"Layer 1: 3x3 Conv"| L1["Feature Map (3x3)"]
+    L1 -->|"Layer 2: 3x3 Conv"| L2["1 Neuron (5x5 Receptive Field)"]
+```
 
 So deeper layers combine local information into global understanding.
 
