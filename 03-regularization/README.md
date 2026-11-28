@@ -4,12 +4,12 @@
 
 ## Contents
 
-| # | Note | Topics |
-|---|---|---|
-| 1 | [Overfitting and Generalization](01-overfitting-and-generalization.md) | Models, loss, underfitting vs. overfitting, bias and variance |
-| 2 | [L1 and L2](02-l1-and-l2.md) | The penalty term, lambda, Lasso, Ridge, weight decay, comparison |
-| 3 | [Regularization in Neural Networks](03-regularization-in-neural-networks.md) | Where it applies, Elastic Net, tuning, other techniques, mistakes |
-| 4 | [Implementation and Revision](04-implementation-and-revision.md) | NumPy and PyTorch code, quiz with answers, formula sheet |
+| #   | Note                                                                         | Topics                                                            |
+| --- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 1   | [Overfitting and Generalization](01-overfitting-and-generalization.md)       | Models, loss, underfitting vs. overfitting, bias and variance     |
+| 2   | [L1 and L2](02-l1-and-l2.md)                                                 | The penalty term, lambda, Lasso, Ridge, weight decay, comparison  |
+| 3   | [Regularization in Neural Networks](03-regularization-in-neural-networks.md) | Where it applies, Elastic Net, tuning, other techniques, mistakes |
+| 4   | [Implementation and Revision](04-implementation-and-revision.md)             | NumPy and PyTorch code, quiz with answers, formula sheet          |
 
 ## Suggested order of study
 
@@ -21,4 +21,5 @@
 6. Implement both.
 7. Experiment with different $\lambda$ values and compare training vs. validation performance.
 
-Previous course: [Image Classification](../02-image-classification/README.md) · Next course: [CNNs](../04-convolutional-neural-networks/README.md)
+---
+Previous: [Implementation and Project](../02-image-classification/06-implementation-and-project.md) · Next: [Overfitting and Generalization](01-overfitting-and-generalization.md)

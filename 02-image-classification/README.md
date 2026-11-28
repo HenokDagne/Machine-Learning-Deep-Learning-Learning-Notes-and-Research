@@ -16,24 +16,25 @@ By the end you should be able to:
 
 ## Contents
 
-| # | Note | Topics |
-|---|---|---|
-| 1 | [Fundamentals](01-fundamentals.md) | Image representation, challenges, data-driven learning, dataset splits, metrics |
-| 2 | [K-Nearest Neighbors](02-knn.md) | Distances, algorithm, choosing K, cross-validation |
-| 3 | [Linear Classifiers](03-linear-classifiers.md) | $f(x,W,b)=Wx+b$, interpretations, decision boundaries |
-| 4 | [Softmax and Loss](04-softmax-and-loss.md) | Probabilities and cross-entropy |
-| 5 | [Optimization](05-optimization.md) | Gradient descent, SGD variants, backpropagation |
-| 6 | [Implementation and Project](06-implementation-and-project.md) | Tools, CIFAR-10, final project, bridge to neural networks |
+| #   | Note                                                           | Topics                                                                          |
+| --- | -------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 1   | [Fundamentals](01-fundamentals.md)                             | Image representation, challenges, data-driven learning, dataset splits, metrics |
+| 2   | [K-Nearest Neighbors](02-knn.md)                               | Distances, algorithm, choosing K, cross-validation                              |
+| 3   | [Linear Classifiers](03-linear-classifiers.md)                 | $f(x,W,b)=Wx+b$, interpretations, decision boundaries                           |
+| 4   | [Softmax and Loss](04-softmax-and-loss.md)                     | Probabilities and cross-entropy                                                 |
+| 5   | [Optimization](05-optimization.md)                             | Gradient descent, SGD variants, backpropagation                                 |
+| 6   | [Implementation and Project](06-implementation-and-project.md) | Tools, CIFAR-10, final project, bridge to neural networks                       |
 
 ## Suggested six-week schedule
 
-| Week | Focus | Outcome |
-|---|---|---|
-| 1 | Fundamentals and the data-driven approach | Understand image representation |
-| 2 | KNN and distance functions | Implement KNN |
-| 3 | Evaluation and cross-validation | Tune KNN properly |
-| 4 | Linear classifiers and Softmax | Implement a linear classifier |
-| 5 | Cross-entropy and optimization | Train the classifier |
-| 6 | Project and neural network introduction | Finish the CIFAR-10 experiments |
+| Week | Focus                                     | Outcome                         |
+| ---- | ----------------------------------------- | ------------------------------- |
+| 1    | Fundamentals and the data-driven approach | Understand image representation |
+| 2    | KNN and distance functions                | Implement KNN                   |
+| 3    | Evaluation and cross-validation           | Tune KNN properly               |
+| 4    | Linear classifiers and Softmax            | Implement a linear classifier   |
+| 5    | Cross-entropy and optimization            | Train the classifier            |
+| 6    | Project and neural network introduction   | Finish the CIFAR-10 experiments |
 
-Previous course: [Modern Deep Learning](../01-modern-deep-learning/README.md) · Next course: [Regularization](../03-regularization/README.md)
+---
+Previous: [Challenges and Practice](../01-modern-deep-learning/05-challenges-and-practice.md) · Next: [Fundamentals](01-fundamentals.md)
