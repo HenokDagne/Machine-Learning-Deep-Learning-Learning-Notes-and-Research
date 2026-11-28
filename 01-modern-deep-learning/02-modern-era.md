@@ -23,6 +23,8 @@ flowchart LR
 
 Deep learning did not take off because of one invention. Three things matured together.
 
+![History and three drivers of modern deep learning](../assets/images/dl-three-drivers.png)
+
 ```mermaid
 flowchart TD
     A["GPU Compute (Parallel Matrix Ops)"] --> D["Modern Deep Learning"]

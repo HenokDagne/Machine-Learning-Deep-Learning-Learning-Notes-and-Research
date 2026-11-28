@@ -36,6 +36,8 @@ It is useful when you want feature selection and controlled weight size at the s
 | Data augmentation | Increase variety in the training data |
 | Early stopping | Stop when validation performance starts to get worse |
 
+![Where regularization acts in a neural network and lambda tuning curve](../assets/images/nn-regularization-map.png)
+
 ```mermaid
 flowchart TD
     IN["Training Data"] -->|"Data Augmentation"| NET["Neural Network"]

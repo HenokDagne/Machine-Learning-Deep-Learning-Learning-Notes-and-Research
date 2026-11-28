@@ -108,6 +108,8 @@ loss = criterion(model(inputs), labels) + l1_lambda * l1_penalty
 
 ## 4.5 Revision table
 
+![L1 vs. L2 per-weight penalty contributions and quick revision summary](../assets/images/l1-l2-penalty-comparison.png)
+
 | Concept | Remember |
 |---|---|
 | Regularization | Controls model complexity |

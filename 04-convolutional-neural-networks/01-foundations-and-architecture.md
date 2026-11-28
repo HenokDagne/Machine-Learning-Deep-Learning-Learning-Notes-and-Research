@@ -29,6 +29,8 @@ A $3\times3$ filter over 3 channels has only 27 weights plus a bias, no matter h
 
 ## 1.4 The overall workflow
 
+![End-to-end CNN architecture flow](../assets/images/cnn-architecture-flow.png)
+
 ```mermaid
 flowchart LR
     IN["Input Image (H x W x C)"] --> CONV["Convolution (Filters)"]

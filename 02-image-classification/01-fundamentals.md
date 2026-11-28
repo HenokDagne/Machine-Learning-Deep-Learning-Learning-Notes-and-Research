@@ -14,6 +14,8 @@
 
 A computer does not "see" a cat. It sees a grid of numbers. A $32\times32$ RGB image is an array of shape $32\times32\times3$, which is $3{,}072$ values, each usually between 0 and 255.
 
+![How a computer sees an RGB image tensor and dataset splits](../assets/images/image-rgb-tensor.png)
+
 ## 1.2 Why classification is hard
 
 Five core challenges:

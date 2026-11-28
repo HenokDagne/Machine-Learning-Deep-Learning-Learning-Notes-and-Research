@@ -58,6 +58,8 @@ A single linear transformation can only draw straight boundaries. Real images ar
 - **Hidden layers** that build intermediate representations.
 - **Nonlinear activations** (ReLU, sigmoid, tanh) between layers.
 
+![Linear classifier vs. nonlinear neural network decision boundary](../assets/images/linear-to-mlp-bridge.png)
+
 ```mermaid
 flowchart LR
     subgraph Linear["Linear Classifier"]

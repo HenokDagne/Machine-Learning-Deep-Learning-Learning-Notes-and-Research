@@ -20,6 +20,8 @@ Scores: $s=[2.0,\;1.0,\;0.1]$
 | Sum | 11.212 | | |
 | Probability | 0.659 | 0.242 | 0.099 |
 
+![Softmax probabilities and cross-entropy loss curve](../assets/images/softmax-crossentropy-curve.png)
+
 ```mermaid
 flowchart LR
     S["Raw Scores (Logits): [2.0, 1.0, 0.1]"] --> E["Exponentiate: [7.389, 2.718, 1.105]"]

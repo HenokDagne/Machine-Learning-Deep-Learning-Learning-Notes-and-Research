@@ -2,6 +2,8 @@
 
 ## 4.1 Computer vision tasks
 
+![Comparison of image classification, object detection, and image segmentation](../assets/images/cv-tasks-comparison.png)
+
 ### Image classification
 Assign one label to a whole image.
 

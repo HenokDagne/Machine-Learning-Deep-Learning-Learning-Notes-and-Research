@@ -24,6 +24,8 @@
 6. Evaluate accuracy and loss.
 7. Test predictions on new images.
 
+![CIFAR-10 fully connected neural network pipeline](../assets/images/cifar10-mlp-pipeline.png)
+
 ```mermaid
 flowchart LR
     D["CIFAR-10 (32x32x3)"] --> N["Normalize [0, 1]"]

@@ -42,6 +42,8 @@ The **learning rate** is usually the most important hyperparameter to tune. See 
 | 2017 | **MobileNet** | Depthwise-separable convolutions for phones and embedded devices |
 | 2019 | **EfficientNet** | Scales depth, width, and resolution together in a balanced way |
 
+![Classic CNN architectures evolution and ResNet skip connection](../assets/images/cnn-architectures-evolution.png)
+
 ```mermaid
 flowchart LR
     A1["1998: LeNet-5"] --> A2["2012: AlexNet"]

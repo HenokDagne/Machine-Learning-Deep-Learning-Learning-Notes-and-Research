@@ -87,6 +87,8 @@ def build_model():
     ])
 ```
 
+![Cats vs. Dogs Keras CNN layer-by-layer architecture](../assets/images/cats-dogs-cnn-model.png)
+
 ```mermaid
 flowchart LR
     I["Input (128x128x3)"] --> PP["Rescale + RandomFlip"]
