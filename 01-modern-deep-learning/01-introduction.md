@@ -16,13 +16,13 @@ AI  ⊃  Machine Learning  ⊃  Deep Learning
 
 ### Traditional ML vs. deep learning
 
-| | Traditional ML | Deep learning |
-|---|---|---|
-| Features | Designed by hand (e.g. edge detectors, color histograms) | Learned automatically from raw data |
-| Data needed | Works with smaller datasets | Usually needs large datasets |
-| Compute | Modest | Heavy, often GPU-based |
-| Strength | Structured, tabular data | Images, audio, text |
-| Interpretability | Often easier | Often harder |
+|                  | Traditional ML                                           | Deep learning                       |
+| ---------------- | -------------------------------------------------------- | ----------------------------------- |
+| Features         | Designed by hand (e.g. edge detectors, color histograms) | Learned automatically from raw data |
+| Data needed      | Works with smaller datasets                              | Usually needs large datasets        |
+| Compute          | Modest                                                   | Heavy, often GPU-based              |
+| Strength         | Structured, tabular data                                 | Images, audio, text                 |
+| Interpretability | Often easier                                             | Often harder                        |
 
 The key difference is feature learning. In traditional ML, an engineer decides what to measure. In deep learning, the network figures out what to measure.
 
@@ -62,4 +62,4 @@ flowchart LR
 The math behind this loop is in [Math Foundations](03-math-foundations.md).
 
 ---
-Next: [The Modern Era](02-modern-era.md)
+Previous: [Course 1 Overview](README.md) · Next: [The Modern Era](02-modern-era.md)
